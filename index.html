@@ -14,10 +14,9 @@ const pkgs=[
  {id:"30hari",t:"30 Hari",h:"50.000",d:"Sebulan Full"},
 ];
 document.getElementById('list').innerHTML=pkgs.map(p=>`<div class="card"><h2>${p.t}</h2><p>${p.d}</p><h3>Rp ${p.h}</h3><button onclick="bayar('${p.id}')">Bayar Rp ${p.h}</button></div>`).join('');
-async function bayar(paket){
-  const r=await fetch("https://junior.komisarisbbm.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paket})});
-  const d=await r.json();
-  if(d.token) window.snap.pay(d.token);
-  else alert("Gagal: "+JSON.stringify(d));
+function bayar(paket){
+  const p = pkgs.find(x=>x.id===paket);
+  const pesan = encodeURIComponent("Halo SILVA NET, saya mau beli " + p.t + " - Rp " + p.h + ". Minta kode voucher ya.");
+  window.open("https://wa.me/6281999111145?text=" + pesan, "_blank");
 }
 </script></body></html>
